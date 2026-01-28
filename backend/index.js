@@ -40,7 +40,8 @@ app.post("/recognize", upload.single("audio"), async (req, res) => {
       maxBodyLength: Infinity,
     });
 
-    if (!response.data.result) {
+    // 👇 IMPORTANT : vérifier le résultat
+    if (!response.data || !response.data.result) {
       return res.json({ recognized: false });
     }
 
@@ -48,13 +49,16 @@ app.post("/recognize", upload.single("audio"), async (req, res) => {
 
     res.json({
       recognized: true,
-      title: r.title,
-      artist: r.artist,
-      album: r.album,
-      release_date: r.release_date,
+      title: r.title || null,
+      artist: r.artist || null,
+      album: r.album || null,
+      release_date: r.release_date || null,
+      spotify: r.spotify || null,
+      apple_music: r.apple_music || null,
     });
+
   } catch (err) {
-    console.error(err);
+    console.error("Recognition error:", err.message);
     res.status(500).json({ error: "Recognition failed" });
   }
 });
@@ -63,4 +67,5 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`✅ Backend running on http://localhost:${PORT}`);
 });
+
 

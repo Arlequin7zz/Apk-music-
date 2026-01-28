@@ -1,0 +1,10 @@
+.wrap {
+  font-family: Arial, sans-serif;
+  padding: 40px;
+}
+
+button {
+  font-size: 18px;
+  padding: 10px 16px;
+  margin-top: 20px;
+}
